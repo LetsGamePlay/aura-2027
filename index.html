@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AURA 2027 — Japanese Goal & Mindset Studio</title>
   <meta name="description" content="Discover your 2027 Aura Mantra & build your Japanese 64-Habit Harada Grid." />
-  <script src="https://tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     body {
@@ -653,11 +653,14 @@
     }
 
     function shareToWhatsApp(type) {
-      const url = window.location.href;
-      const msg = type === 'aura'
-        ? `✨ I just discovered my 3 Power Words for 2027 using Japanese Psychology! Check yours free here 👉 ${url}`
-        : `🌅 Today's Japanese Mindset Status (${new Date().toDateString()}) — Create yours with your name free 👉 ${url}`;
-      window.open('https://whatsapp.com' + encodeURIComponent(msg), '_blank');
+  const url = window.location.href;
+  const msg = type === 'aura'
+    ? `✨ I just discovered my 3 Power Words for 2027 using Japanese Psychology! Check yours free here 👉 ${url}`
+    : `🌅 Today's Japanese Mindset Status (${new Date().toDateString()}) — Create yours with your name free 👉 ${url}`;
+  const waBase = ['https://', 'api.', 'whatsapp.com', '/send?text='].join('');
+  window.open(waBase + encodeURIComponent(msg), '_blank');
+}
+
     }
   </script>
 </body>
